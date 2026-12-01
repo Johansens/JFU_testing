@@ -1,0 +1,6541 @@
+
+ROM_change_sides = {
+	# Allies
+
+	ROM_change_sides_to_allies = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			is_faction_leader = no
+			has_capitulated = no
+			any_enemy_country = {
+				is_faction_leader = yes
+				OR = {
+					has_government = democratic
+					original_tag = ENG
+					original_tag = USA
+				}
+			}
+			OR = {
+				has_country_leader = {
+					character = ROM_king_michael
+					ruling_only = yes
+				}
+				has_government = neutrality
+				has_government = democratic
+			}
+			NOT = {
+				FACTION_LEADER  = {
+					has_government = democratic
+				}
+			}
+			hidden_trigger = {
+				NOT = { has_country_flag = romania_has_flipped_sides } #Romania shouldn't be able to keep switching sides all the time
+			}
+		}
+		
+		visible = {
+			is_faction_leader = no # you shouldn't be able to betray your own faction
+			original_tag = ROM
+			NOT = { has_country_flag = romania_has_flipped_sides }
+			hidden_trigger = { has_country_flag = can_change_sides_dem }
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+		
+		remove_effect = {
+			hidden_effect = { clr_country_flag = can_change_sides_dem }
+		}
+
+		complete_effect = {
+			#save current faction leader for use in the event
+			hidden_effect = {
+				random_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						is_faction_leader = yes
+					}
+					save_global_event_target_as = romania_former_ally_target
+				}
+			}
+			#top priority is joining the Allies if they still exist
+			if = {
+				limit = {
+					any_country = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = democratic
+						OR = {
+							original_tag = ENG
+							is_in_faction_with = ENG
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = democratic
+						OR = {
+							original_tag = ENG
+							is_in_faction_with = ENG
+						}
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			#then attempts to join the USA's faction
+			else_if = {
+				limit = {
+					any_country = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = democratic
+						OR = {
+							original_tag = USA
+							is_in_faction_with = USA
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = democratic
+						OR = {
+							original_tag = USA
+							is_in_faction_with = USA
+						}
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			#then attempts to join any democratic faction
+			else = {
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = democratic
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			event_target:romania_new_ally_target = {
+				country_event = { id = DOD_romania.16 }
+			}
+			hidden_effect = {
+				set_country_flag = romania_has_flipped_sides
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				is_historical_focus_on = no
+				factor = 0
+			}
+			modifier = {
+				is_historical_focus_on = yes
+				NOT = { date > 1944.08.08 }
+				factor = 0
+			}
+		}
+
+	}
+	
+	# Commintern
+
+	ROM_change_sides_to_commintern = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			is_faction_leader = no
+			has_capitulated = no
+			any_enemy_country = {
+				is_faction_leader = yes
+				OR = {
+					has_government = communism
+					original_tag = SOV
+				}
+			}
+			OR = {
+				has_country_leader = {
+					character = ROM_king_michael
+					ruling_only = yes
+				}
+				has_government = communism
+			}
+			NOT = {
+				FACTION_LEADER  = {
+					has_government = communism
+				}
+			}
+			hidden_trigger = {
+				NOT = { has_country_flag = romania_has_flipped_sides } #Romania shouldn't be able to keep switching sides all the time
+			}
+		}
+		
+		visible = {
+			is_faction_leader = no # you shouldn't be able to betray your own faction
+			original_tag = ROM
+			NOT = { has_country_flag = romania_has_flipped_sides }
+			hidden_trigger = { has_country_flag = can_change_sides_com }
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+		
+		remove_effect = {
+			hidden_effect = { clr_country_flag = can_change_sides_com }
+		}
+
+		complete_effect = {
+			#save current faction leader for use in the event
+			hidden_effect = {
+				random_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						is_faction_leader = yes
+					}
+					save_global_event_target_as = romania_former_ally_target
+				}
+			}
+			#top priority is joining the Commintern if they still exist
+			if = {
+				limit = {
+					any_country = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = communism
+						OR = {
+							original_tag = SOV
+							is_in_faction_with = SOV
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = communism
+						OR = {
+							original_tag = SOV
+							is_in_faction_with = SOV
+						}
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			#then attempts to join any communist faction
+			else = {
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = communism
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			event_target:romania_new_ally_target = {
+				country_event = { id = DOD_romania.16 }
+			}
+			hidden_effect = {
+				set_country_flag = romania_has_flipped_sides
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+	}
+	
+	# Axis
+
+	ROM_change_sides_to_axis = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			is_faction_leader = no
+			has_capitulated = no
+			any_enemy_country = {
+				is_faction_leader = yes
+				OR = {
+					has_government = fascism
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+			OR = {
+				has_country_leader = {
+					character = ROM_king_michael
+					ruling_only = yes
+				}
+				has_government = fascism
+			}
+			NOT = {
+				FACTION_LEADER  = {
+					has_government = fascism
+				}
+			}
+			hidden_trigger = {
+				NOT = { has_country_flag = romania_has_flipped_sides } #Romania shouldn't be able to keep switching sides all the time
+			}
+		}
+		
+		visible = {
+			is_faction_leader = no # you shouldn't be able to betray your own faction
+			original_tag = ROM
+			NOT = { has_country_flag = romania_has_flipped_sides }
+			hidden_trigger = { has_country_flag = can_change_sides_fas }
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+		
+		remove_effect = {
+			hidden_effect = { clr_country_flag = can_change_sides_fas }
+		}
+
+		complete_effect = {
+			#save current faction leader for use in the event
+			hidden_effect = {
+				random_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						is_faction_leader = yes
+					}
+					save_global_event_target_as = romania_former_ally_target
+				}
+			}
+			#top priority is joining the Axis if they still exist
+			if = {
+				limit = {
+					any_country = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = fascism
+						OR = {
+							original_tag = GER
+							is_in_faction_with = GER
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = fascism
+						OR = {
+							original_tag = GER
+							is_in_faction_with = GER
+						}
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			#then attempts to join Italy's faction
+			else_if = {
+				limit = {
+					any_country = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = fascism
+						OR = {
+							original_tag = ITA
+							is_in_faction_with = ITA
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = fascism
+						OR = {
+							original_tag = ITA
+							is_in_faction_with = ITA
+						}
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			#then attempts to join any fascist faction
+			else = {
+				random_enemy_country = {
+					limit = {
+						is_faction_leader = yes
+						has_war_with = ROM
+						has_government = fascism
+					}
+					save_event_target_as = romania_new_ally_target
+				}
+			}
+			event_target:romania_new_ally_target = {
+				country_event = { id = DOD_romania.16 }
+			}
+			hidden_effect = {
+				set_country_flag = romania_has_flipped_sides
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+	}
+	
+}
+
+ROM_dividing_yugo = {
+
+	# Pressing claims
+
+	ROM_present_ultimatum = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			YUG = {
+				NOT = {
+					is_ally_with = ROOT
+				}
+				all_subject_countries = {
+					tooltip = ROM_country_and_all_subjects_trigger
+					all_owned_state = {
+						OR = {
+							has_state_flag = strongest_claimant_ROM
+							has_state_flag = strongest_claimant_HUN
+							has_state_flag = strongest_claimant_GER
+							has_state_flag = strongest_claimant_ITA
+							AND = {
+								is_claimed_by = GER
+								GER = { has_country_flag = invited_to_split_yugo }
+							}
+							AND = {
+								is_claimed_by = ITA
+								ITA = { has_country_flag = invited_to_split_yugo }
+							}
+							AND = {
+								is_claimed_by = HUN
+								HUN = { has_country_flag = invited_to_split_yugo }
+							}
+							is_claimed_by = ROM
+						}
+					}
+				}
+				# This trigger is the same as the one for the subject countries above,
+				# so the tooltip will be correct with an overridden trigger start for the
+				# all_Subject_countries
+				hidden_trigger = {
+					all_owned_state = {
+						OR = {
+							has_state_flag = strongest_claimant_ROM
+							has_state_flag = strongest_claimant_HUN
+							has_state_flag = strongest_claimant_GER
+							has_state_flag = strongest_claimant_ITA
+							AND = {
+								is_claimed_by = GER
+								GER = { has_country_flag = invited_to_split_yugo }
+							}
+							AND = {
+								is_claimed_by = ITA
+								ITA = { has_country_flag = invited_to_split_yugo }
+							}
+							AND = {
+								is_claimed_by = HUN
+								HUN = { has_country_flag = invited_to_split_yugo }
+							}
+							is_claimed_by = ROM
+						}
+					}
+				}
+			}
+		}
+		
+		visible = {
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+
+		complete_effect = {
+			YUG = {
+				country_event = DOD_romania.60
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+	}
+
+	# Invite Germany
+
+	ROM_invite_germany = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			GER = {
+				NOT = { has_country_flag = invited_to_split_yugo }
+				NOT = { has_war_with = ROOT }
+				any_owned_state = {
+					any_neighbor_state = {
+						owner = {
+							OR = {
+								tag = YUG
+								is_subject_of = YUG
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		visible = {
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+
+		complete_effect = {
+			GER = {
+				country_event = DOD_romania.601
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+	}
+
+	# Invite Italy
+
+	ROM_invite_italy = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			ITA = {
+				NOT = { has_country_flag = invited_to_split_yugo }
+				NOT = { has_war_with = ROOT }
+				any_owned_state = {
+					any_neighbor_state = {
+						owner = {
+							OR = {
+								tag = YUG
+								is_subject_of = YUG
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		visible = {
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+
+		complete_effect = {
+			ITA = {
+				country_event = DOD_romania.601
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+	}
+
+	# Invite Hungary
+
+	ROM_invite_hungary = {
+
+		icon = decision_generic_nationalism
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			HUN = {
+				NOT = { has_country_flag = invited_to_split_yugo }
+				NOT = { has_war_with = ROOT }
+				any_owned_state = {
+					any_neighbor_state = {
+						owner = {
+							OR = {
+								tag = YUG
+								is_subject_of = YUG
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		visible = {
+		}
+
+		cost = 0
+		
+		fire_only_once = yes
+
+		complete_effect = {
+			HUN = {
+				country_event = DOD_romania.601
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+	}
+
+	# Claiming Vojvodina
+
+	ROM_claim_vojvodina = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				45 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				45 = {
+					45 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			45 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			45 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 45 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			45 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					45 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming Banat
+
+	ROM_claim_banat = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				764 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				764 = {
+					764 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			764 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			764 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 764 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			764 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					764 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming Serbia
+
+	ROM_claim_serbia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				107 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				107 = {
+					107 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			107 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			107 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 107 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			107 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					107 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming morava
+
+	ROM_claim_morava = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				108 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				108 = {
+					108 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			108 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			108 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 108 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			108 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					108 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming kosovo
+
+	ROM_claim_kosovo = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				802 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				802 = {
+					802 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			802 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			802 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 802 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			802 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					802 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming south serbia
+
+	ROM_claim_south_serbia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				803 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				803 = {
+					803 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			803 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			803 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 803 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			803 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					803 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming macedonia
+
+	ROM_claim_macedonia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				106 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				106 = {
+					106 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			106 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			106 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 106 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			106 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					106 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming Debar
+
+		ROM_claim_debar = {
+
+			#ROM
+			icon = {
+				key = GFX_decision_ROM_claim_yugo_4
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_ROM
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_ROM_claim_yugo_3
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_ROM
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_ROM_claim_yugo_2
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_ROM
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_ROM_claim_yugo_1
+				trigger = {
+					970 = {
+						NOT = {
+							has_state_flag = strongest_claimant_GER
+							has_state_flag = strongest_claimant_ROM
+							has_state_flag = strongest_claimant_ITA
+							has_state_flag = strongest_claimant_HUN
+						}
+					}
+				}
+			}
+
+			#ITA
+			icon = {
+				key = GFX_decision_ITA_claim_yugo_4
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_ITA
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_ITA_claim_yugo_3
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_ITA
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_ITA_claim_yugo_2
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_ITA
+					}
+				}
+			}
+
+			#HUN
+			icon = {
+				key = GFX_decision_HUN_claim_yugo_4
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_HUN_claim_yugo_3
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_HUN_claim_yugo_2
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+
+			#GER
+			icon = {
+				key = GFX_decision_GER_claim_yugo_4
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_GER
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_GER_claim_yugo_3
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_GER
+					}
+				}
+			}
+			icon = {
+				key = GFX_decision_GER_claim_yugo_2
+				trigger = {
+					970 = {
+						970 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+						has_state_flag = strongest_claimant_GER
+					}
+				}
+			}
+
+			allowed = {
+			}
+
+			available = {
+				970 = {
+					has_anyone_else_claimed_ROM = yes
+				}
+				OR = {
+					GER = {
+						has_country_flag = invited_to_split_yugo
+					}
+					ITA = {
+						has_country_flag = invited_to_split_yugo
+					}
+					HUN = {
+						has_country_flag = invited_to_split_yugo
+					}
+				}
+			}
+			
+			visible = {
+				has_country_flag = invited_to_split_yugo
+				hidden_trigger = {
+					NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+				}
+				970 = {
+					owner = {
+						OR = {
+							tag = YUG
+							is_subject_of = YUG
+						}
+					}
+				}
+			}
+			
+			highlight_states = {
+				highlight_states_trigger = { state = 970 }
+			}
+
+			on_map_mode = map_only
+
+			cost = 20
+			
+			fire_only_once = no
+			days_remove = 7
+			
+			remove_effect = {
+				970 = {
+					custom_effect_tooltip = romania_total_claims_tt
+					calculate_claimant_effect = yes
+				}
+				hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+			}
+
+			complete_effect = {
+				hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+			}
+
+			ai_will_do = {
+				factor = 100
+				modifier = {
+					NOT = {
+						970 = {
+							any_neighbor_state = {
+								OR = {
+									AND = {
+										owner = {
+											OR = {
+												tag = YUG
+												is_subject_of = YUG
+											}
+										}
+										OR = {
+											is_claimed_by = ROOT
+											has_state_flag = strongest_claimant_@ROOT
+										}
+									}
+									is_owned_by = ROOT
+								}
+							}
+						}
+					}
+					factor = 0
+				}
+			}
+
+		}
+
+	# Claiming montenegro
+
+	ROM_claim_montenegro = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				105 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				105 = {
+					105 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			105 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			105 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 105 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			105 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					105 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming bosnia
+
+	ROM_claim_bosnia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				104 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				104 = {
+					104 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			104 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			104 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 104 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			104 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					104 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming dalmatia
+
+	ROM_claim_dalmatia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				103 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				103 = {
+					103 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			103 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			103 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 103 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			103 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					103 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming croatia
+
+	ROM_claim_croatia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				109 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				109 = {
+					109 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			109 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			109 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 109 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			109 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					109 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming slovenia
+
+	ROM_claim_slovenia = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				102 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				102 = {
+					102 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			102 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			102 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 102 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			102 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					102 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	# Claiming slovenia
+
+	ROM_claim_ljubljana = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				853 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				853 = {
+					853 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			853 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			853 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 853 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			853 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					853 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+
+
+	# Claiming Herzegovina
+
+	ROM_claim_herzegovina = {
+
+		#ROM
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_4
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_ROM value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_3
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_ROM value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_2
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_ROM value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ROM
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ROM_claim_yugo_1
+			trigger = {
+				804 = {
+					NOT = {
+						has_state_flag = strongest_claimant_GER
+						has_state_flag = strongest_claimant_ROM
+						has_state_flag = strongest_claimant_ITA
+						has_state_flag = strongest_claimant_HUN
+					}
+				}
+			}
+		}
+
+		#ITA
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_4
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_ITA value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_3
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_ITA value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_ITA_claim_yugo_2
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_ITA value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_ITA
+				}
+			}
+		}
+
+		#HUN
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_4
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_HUN value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_3
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_HUN value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_HUN_claim_yugo_2
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_HUN value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_HUN
+				}
+			}
+		}
+
+		#GER
+		icon = {
+			key = GFX_decision_GER_claim_yugo_4
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_GER value = 3 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_3
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_GER value = 2 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+		icon = {
+			key = GFX_decision_GER_claim_yugo_2
+			trigger = {
+				804 = {
+					804 = { check_variable = {  var = claim_strength_GER value = 1 compare = greater_than_or_equals } }
+					has_state_flag = strongest_claimant_GER
+				}
+			}
+		}
+
+		allowed = {
+		}
+
+		available = {
+			804 = {
+				has_anyone_else_claimed_ROM = yes
+			}
+			OR = {
+				GER = {
+					has_country_flag = invited_to_split_yugo
+				}
+				ITA = {
+					has_country_flag = invited_to_split_yugo
+				}
+				HUN = {
+					has_country_flag = invited_to_split_yugo
+				}
+			}
+		}
+		
+		visible = {
+			has_country_flag = invited_to_split_yugo
+			hidden_trigger = {
+				NOT = { has_country_flag = claiming_a_yugoslav_state_flag }
+			}
+			804 = {
+				owner = {
+					OR = {
+						tag = YUG
+						is_subject_of = YUG
+					}
+				}
+			}
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { state = 804 }
+		}
+
+		on_map_mode = map_only
+
+		cost = 20
+		
+		fire_only_once = no
+		days_remove = 7
+		
+		remove_effect = {
+			804 = {
+				custom_effect_tooltip = romania_total_claims_tt
+				calculate_claimant_effect = yes
+			}
+			hidden_effect = { clr_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		complete_effect = {
+			hidden_effect = { set_country_flag = claiming_a_yugoslav_state_flag }
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				NOT = {
+					804 = {
+						any_neighbor_state = {
+							OR = {
+								AND = {
+									owner = {
+										OR = {
+											tag = YUG
+											is_subject_of = YUG
+										}
+									}
+									OR = {
+										is_claimed_by = ROOT
+										has_state_flag = strongest_claimant_@ROOT
+									}
+								}
+								is_owned_by = ROOT
+							}
+						}
+					}
+				}
+				factor = 0
+			}
+		}
+
+	}
+}
+
+political_actions = {
+	ROM_recall_queen_helen = {
+		icon = GFX_decision_generic_political_discourse
+		
+		allowed = {
+			original_tag = ROM
+			has_dlc = "To The Bitter End"
+		}
+
+		visible = {
+			NOT = { has_country_leader = { character = ROM_carol_ii ruling_only = yes } }
+			NOT = { has_idea = ROM_king_carol_ii_ba }
+			NOT = { has_idea = ROM_king_carol_spirit }
+			NOT = { has_country_flag = ROM_queen_helen_recalled_flag }
+		}
+
+		available = {
+			OR = {
+				has_government = neutrality
+				has_government = democratic
+				has_completed_focus = ROM_strengthen_german_relations
+			}
+			NOT = { has_country_flag = ROM_republic_flag }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = ROM_queen_elena
+			custom_effect_tooltip = generic_skip_one_line_tt
+			country_event = { id = BA_romania_flavour.21 }
+		}
+	}
+
+	ROM_recall_barbu_stirbey = {
+		icon = GFX_decision_generic_political_discourse
+		
+		allowed = {
+			original_tag = ROM
+			has_dlc = "To The Bitter End"
+		}
+
+		visible = {
+			NOT = { has_country_leader = { character = ROM_carol_ii ruling_only = yes } }
+			NOT = { has_idea = ROM_king_carol_ii_ba }
+			NOT = { has_idea = ROM_king_carol_spirit }
+			NOT = { has_country_flag = ROM_barbu_stirbey_recalled_flag }
+		}
+
+		available = {
+			OR = {
+				has_government = neutrality
+				has_government = democratic
+				#has_completed_focus = ROM_strengthen_german_relations
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = ROM_barbu_stirbey	
+			custom_effect_tooltip = generic_skip_one_line_tt		
+			country_event = { id = BA_romania_flavour.22 }
+		}
+	}	
+	ROM_recall_constantin_prezan = {
+		allowed = {
+			original_tag = ROM
+			has_dlc = "To The Bitter End"
+		}
+
+		icon = GFX_decision_generic_army_support
+
+		priority = 100
+
+		fire_only_once = yes
+
+		available = {
+			has_defensive_war = yes
+			date < 1943.03.01
+		}
+		visible = {
+			has_completed_focus = ROM_look_to_the_past
+			date < 1943.03.01
+		}
+
+		days_remove = 15
+
+		custom_cost_trigger = {
+			command_power > 24
+			has_political_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+
+		remove_effect = {
+		custom_effect_tooltip = ROM_prezan_warning_tt		
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -25
+				country_event = {
+					id = BA_romania_flavour.4
+				}
+			}
+			set_country_flag = ROM_recalled_prezan
+			show_unit_leaders_tooltip = ROM_constantin_prezan
+		}
+	}
+	ROM_further_funding_for_the_academies = {
+		allowed = {
+			original_tag = ROM
+			has_dlc = "To The Bitter End"
+		}
+
+		icon = GFX_decision_generic_army_support
+
+		priority = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = ROM_funding_for_the_academies
+		}
+		
+		days_remove = 90
+
+		remove_effect = {
+			custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+			add_to_variable = {
+				ROM_army_leader_start_attack_level = 1
+				tooltip = army_leader_start_attack_level_tt
+			}
+			add_to_variable = {
+				ROM_army_leader_start_planning_level = 1
+				tooltip = army_leader_start_planning_level_tt
+			}
+			add_to_variable = {
+				ROM_army_leader_start_defense_level = 1
+				tooltip = army_leader_start_defense_level_tt
+			}
+			add_to_variable = {
+				ROM_field_officer_promotion_penalty = -0.5
+				tooltip = field_officer_promotion_penalty_tt
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ROM_war_college_tt
+			hidden_effect = {
+				create_corps_commander = { 
+					name = "Barbu Paraianu"
+					gfx = GFX_Portrait_romania_barbu_paraianu
+					traits = { infantry_officer }
+					skill = 2
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 3
+					logistics_skill = 2
+				}
+			}
+		}
+	}
+}
+
+ROM_diplomacy_category = {
+	ROM_diplo_contract_foreign_labor = {
+		icon = GFX_decision_generic_merge_plant_materiel
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_completed_focus = ROM_balkan_industrialist
+			FROM = {
+				is_major = no
+			}
+		}
+		
+		available = {
+			has_war = no
+			NOT = { has_country_flag = ROM_contract_foreign_labor_flag }
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 4 }
+				FROM = { check_variable = { ROM_relation_var > 3.5 } }
+			}
+		}
+
+		cost = 35
+		fire_only_once = yes
+		days_remove = 200
+
+		modifier = {
+			consumer_goods_factor = 0.075
+			production_speed_buildings_factor = 0.10
+		}
+
+		complete_effect = {
+			set_country_flag = ROM_contract_foreign_labor_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_contract_foreign_labor_flag
+		}		
+	}
+
+	ROM_diplo_negotiate_industrial_exports = {
+		icon = GFX_decision_generic_factory
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_completed_focus = ROM_balkan_industrialist
+			FROM = {
+				OR = {
+					is_major = yes
+					original_tag = CZE
+					original_tag = POL
+				}
+			}
+		}
+		
+		available = {
+			NOT = { has_country_flag = ROM_negotiate_industrial_exports_flag }
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 3 }
+				FROM = { check_variable = { ROM_relation_var > 2.5 } }
+			}
+		}
+
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		custom_cost_text = decision_cost_civ_factory_3
+
+	#	cost = 25
+		fire_only_once = yes
+		days_remove = 240
+
+		modifier = {
+			civilian_factory_use = 3
+			production_factory_efficiency_gain_factor = 0.15
+			production_factory_max_efficiency_factor = 0.05
+		}
+
+		complete_effect = {
+			set_country_flag = ROM_negotiate_industrial_exports_flag
+			custom_effect_tooltip = ROM_diplo_negotiate_industrial_exports_tt
+			hidden_effect = {
+				FROM = {
+					add_offsite_building = { type = industrial_complex level = 3 }
+				}
+			}
+		}
+		
+		remove_effect = {
+			clr_country_flag = ROM_negotiate_industrial_exports_flag
+			hidden_effect = {
+				FROM = {
+					add_offsite_building = { type = industrial_complex level = -3 }
+				}
+			}
+		}
+	}
+
+	ROM_diplo_joint_border_infrastructure = {
+		icon = GFX_decision_generic_electricity
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_completed_focus = ROM_balkan_industrialist
+			FROM = {
+				is_neighbor_of = ROOT
+			}
+		}
+		
+		available = {
+			NOT = { has_country_flag = ROM_joint_border_infrastructure_flag }
+			OR = {
+				is_in_faction_with = FROM
+				custom_trigger_tooltip = {
+					tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 5 }
+					FROM = { check_variable = { ROM_relation_var > 4.5 } }
+				}
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			#This is to lock the decision so that you don't spam it...
+			set_country_flag = {
+				flag = ROM_joint_border_infrastructure_flag
+				days = 180
+				value = 1
+			}			
+			every_owned_state = {
+				limit = {
+					any_neighbor_state = {
+						is_owned_by = FROM
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ROM_border_infrastructure
+					days = 180
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			FROM = {
+				every_owned_state = {
+					limit = {
+						any_neighbor_state = {
+							is_owned_by = ROOT
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = ROM_border_infrastructure
+						days = 180
+					}
+				}
+				
+				hidden_effect = {
+					country_event = { id = BA_romania_flavour.40 days = 1 }
+				}
+			}
+			
+		}
+	}	
+	ROM_diplo_seize_military = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_seizure_of_royalist_assets
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = CZE
+					original_tag = POL
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		cost = 55
+		fire_only_once = yes
+		days_remove = 25
+		modifier = {
+			stability_weekly = -0.01
+		}		
+		remove_effect = {
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+	ROM_diplo_seize_civilian = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = ENG
+					original_tag = FRA
+					original_tag = SOV
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			stability_weekly = -0.02
+		}		
+		remove_effect = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}		
+	ROM_grant_tax_exemptions = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_idea = ROM_tax_reforms_2
+		}
+		
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 3 }
+				FROM = { check_variable = { ROM_relation_var > 2.5 } }
+			}
+		}
+
+		cost = 40
+		fire_only_once = yes
+		days_remove = 365 
+		
+		cancel_trigger = {
+			NOT = {
+				has_idea = ROM_tax_reforms_2
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				add_ideas = ROM_tax_exemption_modifier
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		
+		remove_effect = {
+			hidden_effect = {
+				FROM = {
+					remove_ideas = ROM_tax_exemption_modifier
+				}				
+			}
+			custom_effect_tooltip = ROM_tax_exemption_applied_tt			
+		}
+	}	
+	ROM_demand_guarantees = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+	#	target_root_trigger = {
+	#		has_completed_focus = ROM_the_bucharest_security_convention
+	#	}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = ENG
+					original_tag = FRA
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+			if = {	#This if they refuse entirely, you should prob be able to demand to be guaranteed.
+				limit = {
+					FROM = {
+						OR = {
+							original_tag = GER
+							original_tag = ITA
+						}
+					}					
+				}
+				has_completed_focus = ROM_romanian_axis_membership
+				NOT = {
+					is_in_faction_with = GER
+				}		
+			}		
+			FROM = {
+				NOT = {
+					is_in_faction_with = ROM
+					has_war_with = ROM
+					has_guaranteed = ROM
+				}
+			}
+			has_war = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 5
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 4.5 }
+				}				
+			}
+			has_war = no
+			has_added_tension_amount < 5
+			FROM = {
+				NOT = {
+					is_in_faction_with = ROM
+				}
+				has_government = ROOT
+			}						
+		}
+		cost = 100
+		fire_only_once = yes
+
+		complete_effect = {
+			FROM = {
+				country_event = { id = BA_romania_flavour.39 }
+			}
+		}
+	}	
+	ROM_sell_current_harvest = {
+			icon = GFX_decision_generic_trade
+			target_array = global.rom_diplomacy_partners
+			visible = {
+				has_variable = ROM_diplo_selected_country
+				var:ROM_diplo_selected_country = {
+					tag = FROM
+				}
+				OR = {
+					has_idea = ROM_harvest_excellent
+					has_idea = ROM_harvest_good
+					has_idea = ROM_harvest_bad
+					has_idea = ROM_harvest_terrible
+				}
+				FROM = {
+					NOT = { has_country_flag = ROM_accepted_harvest_trade }
+				}				
+			}
+			available = {
+				has_idea = free_trade
+				NOT = { has_country_flag = ROM_proposing_harvest_trade }
+				custom_trigger_tooltip = {
+					tooltip = {
+						localization_key = ROM_has_relation_target_higher
+						TARGET = FROM
+						AMOUNT = 3
+					}
+					FROM = {
+						check_variable = { ROM_relation_var > 2.5 }
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ROM_recently_refused_harvest_tt
+					FROM = {
+						NOT = { has_country_flag = ROM_refused_harvest_trade }
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ROM_accepted_harvest_tt
+					FROM = {
+						NOT = { has_country_flag = ROM_accepted_harvest_trade }
+					}
+				}								
+			}
+			
+			cost = 75
+			fire_only_once = no #it actually fires only once if they accept. 
+
+			complete_effect = {
+				set_country_flag = ROM_proposing_harvest_trade
+				
+				if = { limit = { has_idea = ROM_harvest_excellent } set_country_flag = ROM_selling_excellent }
+				else_if = { limit = { has_idea = ROM_harvest_good } set_country_flag = ROM_selling_good }
+				else_if = { limit = { has_idea = ROM_harvest_bad } set_country_flag = ROM_selling_bad }
+				else_if = { limit = { has_idea = ROM_harvest_terrible } set_country_flag = ROM_selling_terrible }
+
+				FROM = {
+					country_event = { id = BA_romania_harvest_trade.1 hours = 6 }
+				}
+
+				custom_effect_tooltip = if_they_accept_newline_tt
+				effect_tooltip = {
+					if = {
+						limit = { has_idea = ROM_harvest_excellent }
+						remove_ideas = ROM_harvest_excellent
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_political_power = 30
+						add_stability = -0.02
+					}
+					else_if = {
+						limit = { has_idea = ROM_harvest_good }
+						remove_ideas = ROM_harvest_good
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_political_power = 20
+						add_stability = -0.05
+					}
+					else_if = {
+						limit = { has_idea = ROM_harvest_bad }
+						remove_ideas = ROM_harvest_bad
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_political_power = 10
+						add_stability = -0.10
+						add_war_support = -0.05
+					}
+					else_if = {
+						limit = { has_idea = ROM_harvest_terrible }
+						remove_ideas = ROM_harvest_terrible
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_stability = -0.10
+						add_war_support = -0.10
+					}
+					
+					custom_effect_tooltip = generic_skip_one_line_tt
+
+					FROM = {
+						add_timed_idea = { idea = ROM_imported_romanian_harvest days = 120 }
+					}
+
+					custom_effect_tooltip = generic_skip_one_line_tt
+
+					if = {
+						limit = { FROM = { OR = { original_tag = GER original_tag = ITA } } }
+						add_offsite_building = { type = arms_factory level = 2 }
+						add_command_power = 25
+						army_experience = 40
+					}
+					else_if = {
+						limit = { FROM = { OR = { original_tag = ENG original_tag = FRA } } }
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_political_power = 25
+					}
+					else_if = {
+						limit = { FROM = { original_tag = SOV original_tag = ITA } }
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = FROM }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 250 producer = FROM }
+					}
+					else_if = {
+						limit = { FROM = { OR = { original_tag = CZE original_tag = POL } } }
+						add_offsite_building = { type = arms_factory level = 1 }
+						add_equipment_to_stockpile = { type = support_equipment amount = 750 producer = FROM }
+					}
+					else = {
+						add_offsite_building = { type = arms_factory level = 1 }
+						add_offsite_building = { type = industrial_complex level = 1 }
+					}
+				}
+			}
+		}	
+	ROM_create_trade_treaty = {	#basic generic decision to demonstrate how the system works
+		icon = GFX_decision_eng_trade_unions_support
+		target_array = global.rom_diplomacy_partners
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		cost = 20
+		fire_only_once = yes	#I guess?
+		days_remove = 7
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						original_tag = CZE
+					}
+				}
+				NOT = {
+					has_idea = CZE_trade_agreement
+				}
+			}
+		}
+		remove_effect = {
+			FROM = {	#reverse trade idea with meta effect?
+				add_ideas = ROM_trade_agreement
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				if = {
+					limit = {
+						FROM = {
+							OR = {
+								original_tag = GER
+								original_tag = FRA
+								original_tag = POL
+							}
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = small_plane_airframe
+						seller_tags = { FROM }
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							original_tag = CZE
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = infantry_equipment
+						seller_tags = { CZE }
+					}
+				}
+				if = {
+					limit = {
+						FROM = {
+							OR = {
+								original_tag = FRA
+								original_tag = CZE
+							}
+						}
+					}
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = light_tank_chassis
+						seller_tags = { FROM }
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							original_tag = GER
+							OR = {
+								NOT = {
+									has_dlc = "No Step Back"
+								}
+								has_design_based_on = medium_tank_chassis
+							}
+						}
+					}
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = medium_tank_chassis
+						seller_tags = { GER }
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								original_tag = GER
+								original_tag = POL
+							}
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+			}
+			add_opinion_modifier = {
+				target = FROM
+				modifier = generic_small_trade_agreement
+			}
+			reverse_add_opinion_modifier = {
+				target = FROM
+				modifier = generic_small_trade_agreement
+			}
+		}
+	}
+	ROM_purchase_tanks_to_analyze = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_study_foreign_tank_designs
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = FRA
+					original_tag = POL
+					original_tag = SOV
+					original_tag = CZE
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+		}
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			if = {
+				limit = {
+					FROM = {
+						original_tag = FRA
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = heavy_tank_chassis	#automatically gives newest, otherwise would be _1
+					amount = 40
+					producer = FROM
+				}
+				add_tech_bonus = {
+					name = ROM_study_foreign_tank_designs
+					bonus = 0.5
+					uses = 1
+					category = cat_heavy_armor
+				}
+				FROM = {
+					set_country_flag = ROM_trialed_our_heavy_tanks
+				}
+			}
+			else_if = {
+				limit = {	#T-34 develop for example? Give them that!
+					FROM = {
+						OR = {
+							AND = {
+								has_tech = basic_medium_tank_chassis
+								has_design_based_on = basic_medium_tank_chassis
+							}
+							has_tech = basic_medium_tank
+							AND = {
+								original_tag = SOV
+								ROOT = {
+									has_country_flag = ROM_has_studied_light_tanks
+								}
+							}
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis
+					amount = 50
+					producer = FROM
+				}
+				add_tech_bonus = {
+					name = ROM_study_foreign_tank_designs
+					bonus = 0.5
+					uses = 1
+					category = cat_medium_armor
+				}
+				FROM = {
+					set_country_flag = ROM_trialed_our_medium_tanks
+				}
+			}
+			else = {
+				# limit = {
+				# 	FROM = {
+				# 		OR = {
+				# 			original_tag = CZE
+				# 			original_tag = POL
+				# 			original_tag = SOV
+				# 		}
+				# 	}
+				# }
+				add_equipment_to_stockpile = {
+					type = light_tank_chassis #automatically gives newest, otherwise would be _2 from CZE
+					amount = 60
+					producer = FROM
+				}
+				add_tech_bonus = {
+					name = ROM_study_foreign_tank_designs
+					bonus = 0.5
+					uses = 1
+					category = cat_light_armor
+				}
+				set_country_flag = ROM_has_studied_light_tanks
+				FROM = {
+					set_country_flag = ROM_trialed_our_light_tanks
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ROM_unlock_diplo_cat_decisions_tt
+			activate_targeted_decision = {
+				target = FROM
+				decision = ROM_set_up_production_of_FROM_tanks
+			}
+		}
+	}
+	ROM_set_up_production_of_FROM_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_study_foreign_tank_designs
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = FRA
+					original_tag = POL
+					original_tag = SOV
+					original_tag = CZE
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+			FROM = {
+				has_country_flag = ROM_bought_our_tanks_flag
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+		}
+		fire_only_once = yes
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_country_flag = ROM_trialed_our_heavy_tanks
+							has_design_based_on = heavy_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = basic_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							has_country_flag = ROM_trialed_our_medium_tanks
+							has_design_based_on = medium_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = basic_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							#has_country_flag = ROM_trialed_our_light_tanks		#this is the backup option so we'll ignore whether lights were actually the ones trialed
+							has_design_based_on = light_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = improved_light_tank_chassis
+								OR = {
+									original_tag = CZE
+									original_tag = SOV
+									#the above start with a design, France for example doesnt and could license invalid designs
+									has_equipment = {
+										light_tank_chassis_2 > 0
+									}
+								}
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_purchase_light_tanks_from_AXIS = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_procure_axis_equipment
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = light_tank_chassis
+			}
+		}
+		days_re_enable = 180
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			add_equipment_to_stockpile = {
+				type = light_tank_chassis
+				amount = 100
+				producer = FROM
+			}
+		}
+	}
+	ROM_purchase_medium_tanks_from_AXIS = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_procure_axis_equipment
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = medium_tank_chassis
+			}
+		}
+		days_re_enable = 180
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 100
+				producer = FROM
+			}
+		}
+	}
+	ROM_purchase_heavy_tanks_from_AXIS = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_procure_axis_equipment
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = heavy_tank_chassis
+			}
+		}
+		days_re_enable = 180
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_tank_chassis
+				amount = 100
+				producer = FROM
+			}
+		}
+	}
+	ROM_set_up_production_of_AXIS_light_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_procure_axis_equipment
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = light_tank_chassis
+			}
+		}
+		days_re_enable = 365
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_design_based_on = light_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = advanced_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_3
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = improved_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_set_up_production_of_AXIS_medium_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_procure_axis_equipment
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = medium_tank_chassis
+			}
+		}
+		days_re_enable = 365
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_design_based_on = medium_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = advanced_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_3
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = improved_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_set_up_production_of_AXIS_heavy_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = ROM_procure_axis_equipment
+			}
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = heavy_tank_chassis
+			}
+		}
+		days_re_enable = 365
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_design_based_on = heavy_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = advanced_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_3
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = improved_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_investments_military_generic = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = ENG
+					original_tag = CZE
+					original_tag = FRA
+					original_tag = POL
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 45
+		modifier = {
+			military_industrial_organization_funds_gain = 1
+		}		
+		remove_effect = {
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+	ROM_investments_civilian_generic = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GRE
+					original_tag = YUG
+				}
+			}
+		}
+		visible = {
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 4
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 3.5 }
+				}
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 45
+		modifier = {
+			stability_weekly = 0.01
+		}		
+		remove_effect = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}		
+}
+ROM_iron_guard_agitation_category = {
+	ROM_iron_guard_anti_government_rally = {
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = {
+			original_tag = ROM
+		}
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		cancel_trigger = {
+			has_country_flag = ROM_corneliu_dealt_with
+		}
+		activation = {
+			has_completed_focus = ROM_anti_extremist_laws
+			NOT = {
+				has_country_flag = ROM_corneliu_dealt_with
+			}
+		}
+		#icon = mission_icon     # For GFX_decision_mission_icon
+		is_good = no
+		days_mission_timeout = 105
+		selectable_mission = no
+		complete_effect = {
+
+		}
+		timeout_effect = {
+			custom_effect_tooltip = ROM_iron_guard_anti_government_rally_tt
+			hidden_effect = {
+				activate_mission = ROM_iron_guard_anti_government_rally
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						arms_factory > 0
+						industrial_complex > 0
+						infrastructure > 0
+					}
+					random_list = {
+						10 = {
+							set_state_flag = ROM_combat_iron_guard_infrastructure_damage
+							ROM = {
+								country_event = {
+									id = BA_romania_combat_iron_guard.1 hours = 6
+								}
+							}
+						}
+						10 = {
+							set_state_flag = ROM_combat_iron_guard_industrial_complex_damage
+							ROM = {
+								country_event = {
+									id = BA_romania_combat_iron_guard.2 hours = 6
+								}
+							}
+						}
+						10 = {
+							set_state_flag = ROM_combat_iron_guard_arms_factory_damage
+							ROM = {
+								country_event = {
+									id = BA_romania_combat_iron_guard.3 hours = 6
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_iron_guard_retaliation = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		visible = {
+			has_country_flag = ROM_corneliu_dealt_with
+			NOT = {
+				has_country_flag = ROM_armand_calinescu_assassinated
+			}
+		}
+
+		activation = {
+			has_country_flag = ROM_corneliu_dealt_with
+			NOT = {
+				has_country_flag = ROM_armand_calinescu_assassinated
+			}
+		}
+
+		#fire_only_once = yes
+		is_good = no
+		days_mission_timeout = 30
+		selectable_mission = no
+		complete_effect = {	}
+		timeout_effect = {
+			country_event = {
+				id = BA_romania_flavour.3
+			}
+		}
+	}
+	ROM_raid_iron_guard_hideouts = {
+		icon = GFX_decision_oppression
+		visible = {
+			has_completed_focus = ROM_combat_the_iron_guard
+			NOT = {
+				has_country_flag = ROM_corneliu_dealt_with_1939_start
+			}
+		}
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_combating_iron_guard
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 35
+
+		complete_effect = {
+			set_country_flag = ROM_combating_iron_guard
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_combating_iron_guard
+			set_country_flag = ROM_raid_iron_guard_hideouts
+			add_days_mission_timeout = {
+				mission = ROM_iron_guard_anti_government_rally
+				days = 30
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	ROM_denounce_the_iron_guard = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		visible = {
+			has_completed_focus = ROM_combat_the_iron_guard
+			NOT = {
+				has_country_flag = ROM_corneliu_dealt_with_1939_start
+			}
+		}
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_combating_iron_guard
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 35
+
+		complete_effect = {
+			set_country_flag = ROM_combating_iron_guard
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_combating_iron_guard
+			set_country_flag = ROM_denounced_iron_guard
+			add_days_mission_timeout = {
+				mission = ROM_iron_guard_anti_government_rally
+				days = 30
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	ROM_deal_with_codreanu = {
+		icon = GFX_decision_generic_assassination
+		visible = {
+			has_completed_focus = ROM_combat_the_iron_guard
+			NOT = {
+				has_country_flag = ROM_corneliu_dealt_with_1939_start
+			}
+		}
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			has_country_flag = ROM_denounced_iron_guard
+			has_country_flag = ROM_raid_iron_guard_hideouts
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 70
+
+		remove_effect = {
+			retire_character = ROM_corneliu_codreanu
+			set_country_flag = ROM_corneliu_dealt_with
+			activate_mission = ROM_iron_guard_retaliation
+			country_event = { id = BA_romania_flavour.38 hours = 6 }
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+ROM_restoration_of_order_category = {
+	ROM_crack_down_on_communist_militias = {
+		allowed = {
+			original_tag = ROM
+		}
+		
+		visible = {
+			has_country_flag = ROM_communist_militias_threaten_stability
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_cracking_down_on_disorder
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 35
+
+		complete_effect = {
+			set_country_flag = ROM_cracking_down_on_disorder
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_cracking_down_on_disorder
+			remove_ideas = ROM_communist_militias
+			if = {
+				limit = {
+					NOT = {
+						has_idea = ROM_pro_democratic_rebels
+						has_idea = ROM_monarchist_paramilitaries
+					}
+				}
+				country_event = {
+					id = BA_romania_demand_referendum.3
+					hours = 6
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}		
+	}
+	ROM_crack_down_on_monarchist_paramilitaries = {
+		allowed = {
+			original_tag = ROM
+		}
+		
+		visible = {
+			has_country_flag = ROM_monarchist_paramilitaries_threaten_stability
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_cracking_down_on_disorder
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 35
+
+		complete_effect = {
+			set_country_flag = ROM_cracking_down_on_disorder
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_cracking_down_on_disorder
+			remove_ideas = ROM_monarchist_paramilitaries
+			if = {
+				limit = {
+					NOT = {
+						has_idea = ROM_pro_democratic_rebels
+						has_idea = ROM_communist_militias
+					}
+				}
+				country_event = {
+					id = BA_romania_demand_referendum.3
+					hours = 6
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}		
+	}
+	ROM_crack_down_on_democratic_rebels = {
+		allowed = {
+			original_tag = ROM
+		}
+		
+		visible = {
+			has_country_flag = ROM_democratic_rebels_threaten_stability
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_cracking_down_on_disorder
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 35
+
+		complete_effect = {
+			set_country_flag = ROM_cracking_down_on_disorder
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_cracking_down_on_disorder
+			remove_ideas = ROM_pro_democratic_rebels
+			if = {
+				limit = {
+					NOT = {
+						has_idea = ROM_monarchist_paramilitaries
+						has_idea = ROM_communist_militias
+					}
+				}
+				country_event = {
+					id = BA_romania_demand_referendum.3
+					hours = 6
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}		
+	}
+}
+ROM_sideline_codreanu_category = {
+	ROM_bribe_police_officers = {
+		allowed = {
+			original_tag = ROM
+		}
+
+		fire_only_once = yes
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_making_subversive_preparations
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 14
+
+		complete_effect = {
+			set_country_flag = ROM_making_subversive_preparations
+		}
+
+		modifier = {
+			political_power_cost = 0.1
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_making_subversive_preparations
+			set_country_flag = ROM_bribed_police_officials
+		}
+	}
+	ROM_prepare_to_delay_ambulance_attention = {
+		allowed = {
+			original_tag = ROM
+		}
+
+		fire_only_once = yes
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_making_subversive_preparations
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 28
+
+		complete_effect = {
+			set_country_flag = ROM_making_subversive_preparations
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = -1
+				producer = ROM
+			}
+			add_stability = -0.01
+			clr_country_flag = ROM_making_subversive_preparations
+			set_country_flag = ROM_delayed_ambulance_attention
+		}
+	}
+	ROM_arrange_for_goga_to_arrive_earlier = {
+		allowed = {
+			original_tag = ROM
+		}
+
+		fire_only_once = yes
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_making_subversive_preparations
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 7
+
+		complete_effect = {
+			set_country_flag = ROM_making_subversive_preparations
+		}
+
+		modifier = {
+			political_power_cost = 0.1
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_making_subversive_preparations
+			set_country_flag = ROM_goga_arrangement_made
+		}
+	}
+	ROM_set_the_plan_in_motion = {
+		allowed = {
+			original_tag = ROM
+		}
+
+		fire_only_once = yes
+
+		available = {
+			NOT = {
+				has_country_flag = ROM_making_subversive_preparations
+			}
+			has_country_flag = ROM_goga_arrangement_made
+			has_country_flag = ROM_delayed_ambulance_attention
+			has_country_flag = ROM_bribed_police_officials
+		}
+
+		fire_only_once = yes
+
+		days_remove = 30
+
+		remove_effect = {
+			clr_country_flag = ROM_making_subversive_preparations
+			clr_country_flag = ROM_bribed_police_officials
+			clr_country_flag = ROM_delayed_ambulance_attention
+			clr_country_flag = ROM_goga_arrangement_made
+			country_event = {
+				id = BA_romania_sideline_codreanu.1
+				hours = 6
+			}
+		}
+	}
+}
+ROM_operation_barbarossa_category = {
+	ROM_extend_the_operational_timeline = {
+		priority = 100
+
+		visible = {
+			has_war_with = SOV
+		}
+		
+		fire_only_once = yes
+		
+		available = {
+			has_idea = ROM_the_war_in_the_east_idea
+			OR = {
+				has_active_mission = ROM_seize_odessa_mission
+				has_active_mission = ROM_seize_sevastopol_mission
+				has_active_mission = ROM_seize_rostov_mission
+				has_active_mission = ROM_seize_krasnodar_mission
+				has_active_mission = ROM_seize_stalingrad_mission
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = ROM_extend_the_operational_timeline_tt
+			set_country_flag = ROM_extended_operational_timeline
+			# Odessa
+			if = {
+				limit = {
+					has_active_mission = ROM_seize_odessa_mission
+				}
+				add_days_mission_timeout = {
+					mission = ROM_seize_odessa_mission
+					days = 60
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			# Sevastopol
+			if = {
+				limit = {
+					has_active_mission = ROM_seize_sevastopol_mission
+				}
+				add_days_mission_timeout = {
+					mission = ROM_seize_sevastopol_mission
+					days = 60
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			# Rostov
+			if = {
+				limit = {
+					has_active_mission = ROM_seize_rostov_mission
+				}
+				add_days_mission_timeout = {
+					mission = ROM_seize_rostov_mission
+					days = 60
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			# Krasnodar
+			if = {
+				limit = {
+					has_active_mission = ROM_seize_krasnodar_mission
+				}
+				add_days_mission_timeout = {
+					mission = ROM_seize_krasnodar_mission
+					days = 60
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			# Stalingrad
+			if = {
+				limit = {
+					has_active_mission = ROM_seize_stalingrad_mission
+				}
+				add_days_mission_timeout = {
+					mission = ROM_seize_stalingrad_mission
+					days = 60
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+		}
+	}
+	ROM_seize_odessa_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			AND = {
+				has_country_flag = ROM_activated_odessa_mission
+				has_completed_focus = ROM_to_reclaim_our_land
+			}
+			NOT = {
+				has_country_flag = ROM_seized_odessa
+			}
+			NOT = {
+				has_country_flag = ROM_failed_operational_timeline_goal
+			}
+		}
+		available = {
+			192 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 192
+			}
+		}
+		#fire_only_once = yes
+		#icon = mission_icon     # For GFX_decision_mission_icon
+		is_good = no
+		days_mission_timeout = 180
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = ROM_the_war_in_the_east_idea
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 120
+				}
+			}
+			activate_mission = ROM_seize_sevastopol_mission
+			activate_mission = ROM_seize_rostov_mission
+			clr_country_flag = ROM_activated_odessa_mission
+			set_country_flag = ROM_seized_odessa
+		}
+		timeout_effect = {
+			clr_country_flag = ROM_activated_odessa_mission
+			remove_ideas = ROM_the_war_in_the_east_idea
+			set_country_flag = ROM_failed_operational_timeline_goal
+			if = {
+				limit = {
+					has_country_flag = ROM_extended_operational_timeline
+				}
+				add_war_support = -0.1
+			}
+		}
+	}
+	ROM_seize_sevastopol_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_seized_odessa
+			NOT = {
+				has_country_flag = ROM_seized_sevastopol
+			}
+			NOT = {
+				has_country_flag = ROM_failed_operational_timeline_goal
+			}
+		}
+		available = {
+			137 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 137
+			}
+		}
+		#fire_only_once = yes
+		#icon = mission_icon     # For GFX_decision_mission_icon
+		is_good = no
+		days_mission_timeout = 120
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = ROM_the_war_in_the_east_idea
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			activate_mission = ROM_seize_krasnodar_mission
+			set_country_flag = ROM_seized_sevastopol
+		}
+		timeout_effect = {
+			remove_ideas = ROM_the_war_in_the_east_idea
+			if = {
+				limit = {
+					has_country_flag = ROM_extended_operational_timeline
+				}
+				add_war_support = -0.1
+			}
+		}
+	}
+	ROM_seize_rostov_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_seized_odessa
+			NOT = {
+				has_country_flag = ROM_seized_rostov
+			}
+			NOT = {
+				has_country_flag = ROM_failed_operational_timeline_goal
+			}
+		}
+		available = {
+			218 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 218
+			}
+		}
+		#fire_only_once = yes
+		#icon = mission_icon     # For GFX_decision_mission_icon
+		is_good = no
+		days_mission_timeout = 120
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = ROM_the_war_in_the_east_idea
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			activate_mission = ROM_seize_stalingrad_mission
+			set_country_flag = ROM_seized_rostov
+		}
+		timeout_effect = {
+			remove_ideas = ROM_the_war_in_the_east_idea
+			if = {
+				limit = {
+					has_country_flag = ROM_extended_operational_timeline
+				}
+				add_war_support = -0.1
+			}
+		}
+	}
+	ROM_seize_krasnodar_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_seized_sevastopol
+			NOT = {
+				has_country_flag = ROM_seized_krasnodar
+			}
+			NOT = {
+				has_country_flag = ROM_failed_operational_timeline_goal
+			}
+		}
+		available = {
+			234 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 234
+			}
+		}
+		#fire_only_once = yes
+		#icon = mission_icon     # For GFX_decision_mission_icon
+		is_good = no
+		days_mission_timeout = 120
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = ROM_the_war_in_the_east_idea
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			set_country_flag = ROM_seized_krasnodar
+		}
+		timeout_effect = {
+			remove_ideas = ROM_the_war_in_the_east_idea
+			if = {
+				limit = {
+					has_country_flag = ROM_extended_operational_timeline
+				}
+				add_war_support = -0.1
+			}
+		}
+	}
+	ROM_seize_stalingrad_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_seized_rostov
+			NOT = {
+				has_country_flag = ROM_seized_stalingrad
+			}
+			NOT = {
+				has_country_flag = ROM_failed_operational_timeline_goal
+			}
+		}
+		available = {
+			217 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 217
+			}
+		}
+		#fire_only_once = yes
+		#icon = mission_icon     # For GFX_decision_mission_icon
+		is_good = no
+		days_mission_timeout = 180
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = ROM_the_war_in_the_east_idea
+				}
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 60
+				}
+			}
+			set_country_flag = ROM_seized_stalingrad
+		}
+		timeout_effect = {
+			remove_ideas = ROM_the_war_in_the_east_idea
+			if = {
+				limit = {
+					has_country_flag = ROM_extended_operational_timeline
+				}
+				add_war_support = -0.1
+			}
+		}
+	}
+}
+economy_decisions = {
+	ROM_bring_back_bicycle_infantry = {
+		allowed = {
+			original_tag = ROM
+		}
+		visible = {
+			has_completed_focus = ROM_breakthrough_infantry
+		}
+		icon = GFX_decision_generic_prepare_civil_war
+		custom_cost_trigger = {
+			command_power > 25
+		}
+		custom_cost_text = decision_cost_CP_25
+		fire_only_once = yes
+		remove_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			set_technology = {
+				bicycle_infantry = 1
+				popup = no
+			}
+		}
+	}
+}

@@ -758,6 +758,11 @@ the_great_wall = {
 	max_dig_in_factor = 0.1
 }
 
+### TTBE
+ROM_protector_of_the_orthodox = {
+	compliance_gain = 0.15 # Was 0.25 - Norrman
+}
+
 trade_major = {trade_cost_for_target_factor = -0.9 extra_trade_to_target_factor = 1.0	}
 trade_vichy = { trade_cost_for_target_factor = -0.9 }
 trade_soviet = { trade_cost_for_target_factor = -0.5 }

@@ -2,15 +2,13 @@
 ##### Romania ######
 ####################
 
+
+
 ROM_change_sides = {
 	
 	icon = GFX_decision_category_generic_political_actions
 
 	allowed = {
-		original_tag = ROM
-	}
-
-	visible = {
 		original_tag = ROM
 	}
 }
@@ -22,10 +20,84 @@ ROM_dividing_yugo = {
 	allowed = {
 	}
 
+	priority = 100 #TTBE - Norrman - I added this to move the decision category further upwards in the list
+
 	visible = {
 		has_country_flag = invited_to_split_yugo
 		YUG = { has_war = no }
 		YUG = { is_subject = no }
 		YUG = { exists = yes }
+	}
+}
+# TTBE
+ROM_diplomacy_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+
+	priority = 104
+
+	icon = GFX_decision_category_generic_foreign_policy
+
+	visible_when_empty = yes
+
+	visible = {
+		has_country_flag = ROM_diplomacy_enabled
+	}
+	scripted_gui = ROM_diplomacy_ui_container
+}
+ROM_iron_guard_agitation_category = {
+	icon = GFX_decision_category_eng_organize_the_blackshirts
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	priority = 100
+}
+ROM_restoration_of_order_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	visible = {
+		has_completed_focus = ROM_restoration_of_order
+	}
+	priority = 100
+}
+ROM_sideline_codreanu_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	visible = {
+		has_completed_focus = ROM_sideline_codreanu
+	}
+	priority = 100
+}
+ROM_operation_barbarossa_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	priority = 100
+}
+ROM_a_legionary_balkan_state_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	priority = 102
+	visible = {
+		has_completed_focus = ROM_a_legionary_balkan_state
+		has_government = fascism
+	}
+}
+ROM_anti_extremist_crusade_cat = {
+	
+	icon = GFX_decision_category_generic_political_actions
+
+	allowed = {
+		original_tag = ROM
 	}
 }

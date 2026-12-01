@@ -8,14 +8,15 @@
 
  #################### 
 
-### POL_pzinz_organization -> see POL_organizations.txt
-
 ROM_leonidas_works_organization = {
 	include = generic_infantry_tank_organization
 	icon = GFX_idea_ROM_leonidas_works
 	allowed = { 
 		tag = ROM
 		has_dlc = "Death or Dishonor"
+		NOT = {
+			has_dlc = "To The Bitter End"
+		}
 	}
 	available = {
 		FROM = { has_completed_focus = ROM_mobile_tank_destroyers }
@@ -35,6 +36,55 @@ ROM_leonidas_works_organization = {
 	}
 }
 
+ROM_leonidas_works_organization_ba = {
+	name = ROM_leonidas_works_organization
+	include = generic_tank_refurbishment_plant_organization
+	icon = GFX_idea_ROM_leonidas_works
+	allowed = { 
+		tag = ROM
+		has_dlc = "Death or Dishonor"
+		has_dlc = "To The Bitter End"
+	}
+	equipment_type = {
+		armor
+	}
+	research_categories = {
+		armor
+	}
+	tree_header_text = {
+		text = mio_header_armor
+		x = 1
+	}
+
+	tree_header_text = {
+		text = mio_header_weapons
+		x = 5
+	}
+	available = {
+		FROM = { has_completed_focus = ROM_repurpose_car_repair_workshops }
+	}
+	override_trait = {
+		token = generic_mio_trait_long_distance_escort
+		visible = {
+			FROM = {
+				NOT = {
+					original_tag = ROM
+				}
+			}
+		}
+	}
+	override_trait = {
+		token = generic_mio_trait_barrels_of_hell
+		visible = {
+			FROM = {
+				NOT = {
+					original_tag = ROM
+				}
+			}
+		}
+	}
+}
+
 #####################
 
  ## #  # ### ###   ## 
@@ -44,6 +94,7 @@ ROM_leonidas_works_organization = {
 ##  #  # ### #    ##  
  
 #####################
+
 ###########################
 
 ###  #    ##  #  # ###  ## 
@@ -71,33 +122,54 @@ ROM_cugir_organization = {
 	icon = GFX_idea_ROM_cugir  #used with permission from Turning Point mod
 	allowed = { 
 		tag = ROM
+		NOT = {
+			has_dlc = "To The Bitter End"
+		}
 	}
 }
 
 ROM_resita_works_organization = {
 	include = generic_artillery_organization
-	icon = GFX_idea_generic_artillery_manufacturer_1
+	icon = GFX_idea_ROM_resita
 	allowed = { 
 		tag = ROM
 	}
 }
 
-ROM_malaxa_organization = {
-	include = generic_motorized_mechanized_organization
+# ROM_malaxa_organization = {
+# 	include = generic_motorized_mechanized_organization
+# 	icon = GFX_idea_ROM_malaxa
+# 	allowed = { 
+# 		tag = ROM
+# 		NOT = {
+# 			has_dlc = "To The Bitter End"
+# 		}
+# 	}
+# 	initial_trait = {
+# 		organization_modifier = {
+# 			military_industrial_organization_research_bonus = -0.03
+# 			military_industrial_organization_funds_gain = -0.1
+# 		}
+# 	}
+# }
+
+ROM_malaxa_organization_2 = {
+	include = generic_infantry_equipment_organization
+	name = ROM_malaxa_organization_2
 	icon = GFX_idea_ROM_malaxa
-	allowed = { 
-		tag = ROM
+
+	allowed = {	
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
 	}
-	initial_trait = {
-		organization_modifier = {
-			military_industrial_organization_research_bonus = -0.03
-			military_industrial_organization_funds_gain = -0.1
-		}
+
+	available = {
+		FROM = { has_completed_focus = ROM_diversify_malaxa }
 	}
 }
 
 ### ENG_vauxhall_organization -> see ENG_organizations.txt
 
-### USA_ford_organization -> see USA_organizations.txt
+### USA_ford_motor_company_organization -> see USA_organizations.txt
 
 ### GER_opel_organization -> see GER_organizations.txt
